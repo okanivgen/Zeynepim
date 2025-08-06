@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Senin İçin</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to bottom right, #ffe6f0, #ffffff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #4b2e2e;
+    }
+    .container {
+      max-width: 700px;
+      padding: 40px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      background-color: #d40000;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #b30000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="content">
+    <h1>Hoş geldin, dünyalar güzeli</h1>
+    <button onclick="nextStep()">Devam Et</button>
+  </div>
+
+  <script>
+    let step = 0;
+    function nextStep() {
+      const content = document.getElementById('content');
+      if (step === 0) {
+        content.innerHTML = `
+          <h1>Senin İçin Bir Şiir...</h1>
+          <p>Gözlerin bir ömre bedel, bilirim,<br>
+          Bir bakışta yakar, içten silerim.<br>
+          Kalbimde ateşsin, sönmez, bilirim,<br>
+          Her sevda seninle başlar, güzelim.</p>
+
+          <p>Saçların rüzgârla dans eden gece,<br>
+          Sözlerin şifadır, düşer her hece.<br>
+          Bir gülüş yetersin binlerce güce,<br>
+          Gönlümde çiçekler açar, güzelim.</p>
+
+          <p>Geceleri yıldızlar seni kıskanır,<br>
+          Gözlerin parlarken zaman usanır.<br>
+          Adını duyan her kalp uyanır,<br>
+          Aşkta yeni bir çağ açar, güzelim.</p>
+
+          <p>Sen yürürken dünya susar, izler,<br>
+          Kelimeler seni anlatmaz, gizler.<br>
+          Kalem sana şiir yazmakla bezler,<br>
+          Aşkta her mısra sana uçar, güzelim.</p>
+          <button onclick="nextStep()">Devam Et</button>
+        `;
+        step++;
+      } else if (step === 1) {
+        content.innerHTML = `
+          <h1>Bir Şey Daha...</h1>
+          <p>Bugün sana attığım şiir artık bizim şiirimiz olsun.<br><br>
+          Ama ilk önce ikimiz bir olmalıyız.<br><br>
+          O yüzden...<br><br>
+          <strong>Benimle çıkar mısın?</strong></p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
